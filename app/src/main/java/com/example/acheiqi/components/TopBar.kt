@@ -39,7 +39,7 @@ fun TopBar(navController: NavController){
     val currentRoute = currentScreen?.destination?.route
 
     val context = LocalContext.current
-    val token = remember {
+    val token = remember(currentRoute) {
         TokenManager.init(context)
         TokenManager.getToken()
     }
@@ -136,7 +136,9 @@ fun TopBar(navController: NavController){
                     if(isLoggedIn){
                         TokenManager.clearToken()
                     }
-                    navController.navigate(route = routeBtn)
+                    navController.navigate(route = routeBtn) {
+                        if(isLoggedIn) popUpTo(routeBtn) { inclusive = false }
+                    }
                 },
                 shape = CircleShape,
                 shadowElevation = 5.dp
