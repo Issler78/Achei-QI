@@ -1,12 +1,15 @@
 package com.example.acheiqi.client
 
 import com.example.acheiqi.dtos.CreateItemRequestDTO
+import com.example.acheiqi.dtos.ItemsResponse
 import com.example.acheiqi.dtos.LoginRequestDTO
 import com.example.acheiqi.dtos.LoginResponse
 import com.example.acheiqi.dtos.RegisterRequestDTO
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 // rotas que serao chamadas
 interface ApiService {
@@ -18,4 +21,7 @@ interface ApiService {
 
     @POST("items")
     suspend fun saveItem(@Body request: CreateItemRequestDTO) : Response<Unit>
+
+    @GET("items")
+    suspend fun getItems(@Query("category") category: String?): Response<ItemsResponse>
 }

@@ -52,7 +52,7 @@ class RegisterViewModel(
                     formState = formState.copy(loading = false, success = true)
                 } else {
                     val error = when (response.code()) {
-                        400 -> "Este e-mail já está cadastrado."
+                        400 -> "Este e-mail ou telefone já está cadastrado."
                         else -> "Erro ao realizar cadastro."
                     }
                     formState = formState.copy(loading = false, error = error)

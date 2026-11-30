@@ -46,26 +46,30 @@ import com.example.acheiqi.ui.theme.ChumboLight
 import com.example.acheiqi.ui.theme.GreenLight
 import com.example.acheiqi.ui.theme.QiRed
 import androidx.core.net.toUri
+import coil3.compose.AsyncImage
+import com.example.acheiqi.dtos.ItemResponse
+import com.example.acheiqi.utils.formatPhone
 
 @Composable
 fun OwnerModal(
     onDismiss: () -> Unit,
-    foundObject: Map<String, Any> // mudar dps quando tiver integracao
+    foundObject: ItemResponse
 ){
     val localContext = LocalContext.current
     val scrollState = rememberScrollState()
     val localClipboard = LocalClipboardManager.current // area de transferencia para copiar textos
-    val whatsMensage = "Olá, " + foundObject.getValue("finder") +
+    val whatsMensage = "Olá, " + foundObject.finder.name +
             "! Vi no AcheiQI que você encontrou meu item: *" +
-            foundObject.getValue("nome") as String + "* (achado em " +
-            foundObject.getValue("loc") as String + " - " +
-            foundObject.getValue("qi") as String +
+            foundObject.title + "* (achado em " +
+            foundObject.location + " - " +
+            foundObject.qiUnit +
             "). Onde você está na unidade para eu buscar?"
 
 
 
     // NUMERO PARA TESTE!!
-    val telefone = "555497143067"
+    val phone = foundObject.finder.phone
+    val formattedPhone = phone.formatPhone()
 
     CustomModal(
         title = "Falar com quem Encontrou",
@@ -83,10 +87,10 @@ fun OwnerModal(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(vertical = 10.dp, horizontal = 10.dp)
+                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 10.dp)
                     ) {
-                        Image(
-                            painter = painterResource(foundObject.getValue("imagem") as Int),
+                        AsyncImage(
+                            model = foundObject.imageUrl,
                             contentDescription = "",
                             alignment = Alignment.Center,
                             modifier = Modifier.size(90.dp)
@@ -108,7 +112,7 @@ fun OwnerModal(
                                 elevation = CardDefaults.cardElevation(5.dp),
                             ) {
                                 Text(
-                                    text = foundObject.getValue("cat") as String,
+                                    text = foundObject.category,
                                     fontWeight = FontWeight.W900,
                                     color = QiRed,
                                     fontSize = 13.sp,
@@ -119,7 +123,7 @@ fun OwnerModal(
 
                             // titulo objeto
                             Text(
-                                text = foundObject.getValue("nome") as String,
+                                text = foundObject.title,
                                 fontSize = 18.sp,
                                 color = ChumboGrey,
                                 fontWeight = FontWeight.W900,
@@ -130,7 +134,7 @@ fun OwnerModal(
 
                             // loc exata
                             Text(
-                                text = foundObject.getValue("loc") as String,
+                                text = foundObject.location,
                                 color = Chumbo,
                                 fontSize = 14.sp,
                                 maxLines = 1,
@@ -140,6 +144,27 @@ fun OwnerModal(
 
                         }
                     }
+
+                    // descricao
+                    if(foundObject.description != null){
+                        Text(
+                            text = "DESCRIÇÃO:",
+                            color = Chumbo,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.W900,
+                            modifier = Modifier.align(alignment = Alignment.Start)
+                                .padding(horizontal = 10.dp)
+                        )
+                        Text(
+                            text = foundObject.description,
+                            color = ChumboLight,
+                            fontSize = 14.sp,
+                            modifier = Modifier.align(alignment = Alignment.Start)
+                                .padding(vertical = 5.dp, horizontal = 10.dp)
+                        )
+                        Spacer(modifier = Modifier.height(5.dp))
+                    }
+
                 }
 
                 Spacer(modifier = Modifier.height(15.dp))
@@ -166,7 +191,7 @@ fun OwnerModal(
                             Spacer(modifier = Modifier.width(30.dp))
 
                             Text(
-                                text = foundObject.getValue("roleFinder") as String,
+                                text = foundObject.finder.qiAffiliation,
                                 color = Chumbo,
                                 fontSize = 14.sp,
                             )
@@ -176,7 +201,7 @@ fun OwnerModal(
 
                         // quem encontrou
                         Text(
-                            text = foundObject.getValue("finder") as String,
+                            text = foundObject.finder.name,
                             fontSize = 18.sp,
                             color = ChumboGrey,
                             fontWeight = FontWeight.W900,
@@ -209,7 +234,7 @@ fun OwnerModal(
                                 )
                                 Spacer(modifier = Modifier.width(3.dp))
                                 Text(
-                                    text = foundObject.getValue("numFinder") as String,
+                                    text = formattedPhone,
                                     color = Chumbo,
                                     fontSize = 15.sp
                                 )
@@ -219,7 +244,7 @@ fun OwnerModal(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.clickable(onClick = {
                                     localClipboard.setText(AnnotatedString(
-                                        text = foundObject.getValue("numFinder") as String
+                                        text = phone
                                     ))
                                 })
                             ) {
@@ -304,8 +329,8 @@ fun OwnerModal(
                     icon = R.drawable.outline_whatsapp_24,
                     primaryColor = GreenLight,
                     onClick = {
-                        // url para abrir o whats no numero DE TESTE
-                        val url = "https://wa.me/${telefone}?text=${Uri.encode(whatsMensage)}"
+                        // url para abrir o whats no numero do finder
+                        val url = "https://wa.me/${phone}?text=${Uri.encode(whatsMensage)}"
 
                         val intent = Intent(Intent.ACTION_VIEW, url.toUri())
                         try {

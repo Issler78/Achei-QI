@@ -1,6 +1,5 @@
 package com.example.acheiqi.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.example.acheiqi.R
 import com.example.acheiqi.ui.PrimaryButton
 import com.example.acheiqi.ui.theme.Chumbo
@@ -37,9 +37,9 @@ fun ItemCard(
     title: String,
     qi: String,
     location: String,
-    finder: String, // tlvz colocar o perfil do encontrador para a tela de detalhes
-    // falta data encontrada. decidir qual sera o formato
-    // falta imagem tambem
+    finder: String,
+    date: String,
+    imageUrl: String,
     onClick: () -> Unit
 ){
     Card(
@@ -50,8 +50,8 @@ fun ItemCard(
             Box(
                 modifier = Modifier.fillMaxWidth()
             ){
-                Image(
-                    painter = painterResource(R.drawable.photo1622560481979f5b0174242a0),
+                AsyncImage(
+                    model = imageUrl,
                     contentDescription = "",
                     modifier = Modifier.fillMaxWidth()
                         .height(250.dp),
@@ -133,7 +133,7 @@ fun ItemCard(
                     )
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
-                        text = "Há 2 dias",
+                        text = date,
                         color = Chumbo,
                         fontSize = 14.sp
                     )
@@ -176,5 +176,4 @@ fun ItemCard(
             }
         }
     }
-    Spacer(modifier = Modifier.height(20.dp))
 }

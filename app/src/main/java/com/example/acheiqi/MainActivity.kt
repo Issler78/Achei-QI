@@ -17,6 +17,7 @@ import com.example.acheiqi.components.TopBar
 import com.example.acheiqi.ui.theme.Background
 import com.example.acheiqi.utils.TokenManager
 import com.example.acheiqi.viewmodels.CreateItemViewModel
+import com.example.acheiqi.viewmodels.HomeModelView
 import com.example.acheiqi.viewmodels.LoginViewModel
 import com.example.acheiqi.viewmodels.RegisterViewModel
 
@@ -51,7 +52,12 @@ class MainActivity : ComponentActivity() {
 
                     composable(route = "home") {
                         val createItemViewModel: CreateItemViewModel = viewModel()
-                        HomePage(navController = navController, createItemViewModel = createItemViewModel)
+                        val homeModelView: HomeModelView = viewModel()
+                        HomePage(
+                            navController = navController,
+                            createItemViewModel = createItemViewModel,
+                            homeModelView = homeModelView
+                        )
                     }
                 }
             }

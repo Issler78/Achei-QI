@@ -8,15 +8,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 class PhoneVisualTransformation : VisualTransformation {
     override fun filter(text: AnnotatedString): TransformedText {
         val digits = text.text.take(11) // usuario digitou
-        val output = StringBuilder() // usuario esta enxergando
+        val formatted = digits.formatPhone()
 
-        // percorre cada digito, verifica a posicao e se necessario insere um elemento da mascara
-        for (i in digits.indices) {
-            if (i == 0) output.append("(")
-            output.append(digits[i])
-            if (i == 1) output.append(") ")
-            if (i == 6) output.append("-")
-        }
 
         // corrigindo a posicao dos indices dos digitos
         val offsetMapping = object : OffsetMapping {
@@ -37,6 +30,22 @@ class PhoneVisualTransformation : VisualTransformation {
             }
         }
 
-        return TransformedText(AnnotatedString(output.toString()), offsetMapping)
+        return TransformedText(AnnotatedString(formatted), offsetMapping)
     }
+}
+
+// funcao reutilizavel para textos em toda a aplicacao
+fun String.formatPhone(): String {
+    val digits = this.filter { it.isDigit() }.take(11)
+    val output = StringBuilder()
+
+    // percorre cada digito, verifica a posicao e se necessario insere um elemento da mascara
+    for (i in digits.indices) {
+        if (i == 0) output.append("(")
+        output.append(digits[i])
+        if (i == 1) output.append(") ")
+        if (i == 6) output.append("-")
+    }
+
+    return output.toString()
 }
