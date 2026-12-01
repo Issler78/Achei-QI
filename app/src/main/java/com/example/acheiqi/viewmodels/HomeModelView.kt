@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.acheiqi.client.ApiService
 import com.example.acheiqi.client.RetrofitClient
+import com.example.acheiqi.dtos.CategoriesResponse
 import com.example.acheiqi.dtos.ItemsResponse
 import com.example.acheiqi.states.HomeUiState
 import kotlinx.coroutines.launch
@@ -19,6 +20,7 @@ class HomeModelView(
         private set // dessa forma, apenas ESTA classe pode mudar os valores de homeState, mesmo a variavel estando exposta a outros arquivos
 
     init {
+        getCategories()
         getItems(category = null)
     }
 
@@ -63,6 +65,29 @@ class HomeModelView(
             } catch (e: Exception) {
                 homeState = homeState.copy(error = "Erro: ${e.message}", loading = false)
             }
+        }
+    }
+
+    fun getCategories(){
+        viewModelScope.launch {
+            try {
+                // chamando a api
+                val response: Response<CategoriesResponse> = apiService.getCategories()
+
+                // verificar se a response deu certo / se ela retornou 200 ou deu erro
+                if (response.isSuccessful){
+                    val categories = response.body()?.categories ?: emptyList()
+
+                    homeState = homeState.copy(
+                        categories = categories
+                    )
+
+                } else {
+                    val error = "Erro ao tentar buscar as categorias."
+                    homeState = homeState.copy(loading = false, error = error)
+                }
+
+            } catch (e: Exception) { }
         }
     }
 }

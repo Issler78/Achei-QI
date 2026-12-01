@@ -41,6 +41,8 @@ import com.example.acheiqi.components.ItemCard
 import com.example.acheiqi.components.OwnerModal
 import com.example.acheiqi.dtos.ItemResponse
 import com.example.acheiqi.dtos.ItemsResponse
+import com.example.acheiqi.dtos.OptionResponse
+import com.example.acheiqi.states.getIcon
 import com.example.acheiqi.ui.PrimaryButton
 import com.example.acheiqi.ui.theme.Chumbo
 import com.example.acheiqi.ui.theme.ChumboGrey
@@ -59,8 +61,10 @@ fun HomePage(
 ){
     val context = LocalContext.current
     val homeState = homeModelView.homeState
-    // esta logado ou nao
-    val isLoggedIn: Boolean = TokenManager.getToken() != null
+    val isLoggedIn: Boolean = TokenManager.getToken() != null // esta logado ou nao
+    val categories = remember(homeState.categories) { // todas as categorias + opção "Todos"
+        listOf(OptionResponse(value = "Todos", label = "Todos")) + homeState.categories
+    }
 
 
 
@@ -71,25 +75,13 @@ fun HomePage(
 
 
 
-    // map com as categorias e icones RETORNAR DO BACK END DPS!!!
-    val categories = remember {
-        mapOf(
-            "Todos" to R.drawable.outline_border_all_24,
-            "Documentos" to R.drawable.outline_article_person_24,
-            "Materiais Escolares" to R.drawable.sharp_book_ribbon_24,
-            "Eletrônicos" to R.drawable.baseline_laptop_chromebook_24,
-            "Vestuário" to R.drawable.outline_checkroom_24,
-            "Outro" to R.drawable.baseline_inventory_24
-        )
-    }
-
-
     // create modal
     if (isOpenCreateModal){
         CreateItemModal(
             onDismiss = { isOpenCreateModal = false },
             viewModel = createItemViewModel,
-            navController = navController
+            navController = navController,
+            categories = homeState.categories
         )
     }
 
@@ -203,27 +195,27 @@ fun HomePage(
             ) {
                 // para cada categoria
                 items(
-                    items = categories.entries.toList(),
-                    key = { it.key }
-                ) { (category, icon) ->
-                    val isAll = category == "Todos"
-                    val isSelected = (category == homeState.selectedCategory) || (isAll && homeState.selectedCategory == null)
+                    items = categories,
+                    key = { it.value }
+                ) { category ->
+                    val isAll = category.label == "Todos"
+                    val isSelected = (category.label == homeState.selectedCategory) || (isAll && homeState.selectedCategory == null)
 
                     FilterChip(
                         selected = isSelected,
                         onClick = {
-                            homeModelView.onChangeCategory(category)
+                            homeModelView.onChangeCategory(category.label)
                         },
                         shape = RoundedCornerShape(10.dp),
                         leadingIcon = { Icon(
-                            painter = painterResource(icon),
+                            painter = painterResource(category.getIcon()),
                             contentDescription = "",
                             modifier = Modifier.padding(
                                 start = 5.dp
                             )
                         ) },
                         label = { Text(
-                            text = category,
+                            text = category.label,
                             fontSize = 14.sp,
                             modifier = Modifier.padding(
                                 end = 5.dp

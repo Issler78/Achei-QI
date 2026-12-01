@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.navigation.NavController
 import com.example.acheiqi.R
+import com.example.acheiqi.dtos.OptionResponse
 import com.example.acheiqi.ui.CustomModal
 import com.example.acheiqi.ui.CustomSelectInput
 import com.example.acheiqi.ui.CustomTextField
@@ -38,13 +39,12 @@ import com.example.acheiqi.viewmodels.CreateItemViewModel
 fun CreateItemModal(
     onDismiss: () -> Unit,
     viewModel: CreateItemViewModel,
-    navController: NavController
+    navController: NavController,
+    categories: List<OptionResponse>
 ){
     val context = LocalContext.current
     val formState = viewModel.formState
 
-    // variaveis para os inputs
-    val categories = listOf("Documentos", "Materiais Escolares", "Eletrônicos", "Vestuário", "Outro")
     val locationOptions = listOf(
         "Alvorada",
         "Canoas",
@@ -139,7 +139,7 @@ fun CreateItemModal(
 
                 // input categoria
                 CustomSelectInput(
-                    options = categories,
+                    options = categories.map { category -> category.label }.toList(),
                     textLabel = "CATEGORIA DO OBJETO *",
                     selectedText = formState.category,
                     onSelectedOption = { newValue ->

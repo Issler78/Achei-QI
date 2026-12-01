@@ -1,5 +1,6 @@
 package com.example.acheiqi.client
 
+import com.example.acheiqi.dtos.CategoriesResponse
 import com.example.acheiqi.dtos.CreateItemRequestDTO
 import com.example.acheiqi.dtos.ItemsResponse
 import com.example.acheiqi.dtos.LoginRequestDTO
@@ -24,4 +25,7 @@ interface ApiService {
 
     @GET("items")
     suspend fun getItems(@Query("category") category: String?): Response<ItemsResponse>
+
+    @GET("metadata/categories")
+    suspend fun getCategories(): Response<CategoriesResponse>
 }
