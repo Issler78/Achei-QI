@@ -10,15 +10,46 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.acheiqi.client.ApiService
 import com.example.acheiqi.client.RetrofitClient
+import com.example.acheiqi.dtos.CategoriesResponse
 import com.example.acheiqi.dtos.CreateItemRequestDTO
+import com.example.acheiqi.dtos.QiUnitsResponse
 import com.example.acheiqi.states.CreateItemFormUiState
 import kotlinx.coroutines.launch
+import retrofit2.Response
 
 class CreateItemViewModel(
     private val apiService: ApiService = RetrofitClient.apiService,
 ) : ViewModel() {
     var formState by mutableStateOf(CreateItemFormUiState())
         private set // dessa forma, apenas ESTA classe pode mudar os valores de formState, mesmo a variavel estando exposta a outros arquivos
+
+    init {
+        getQiUnits()
+    }
+
+    fun getQiUnits(){
+        viewModelScope.launch {
+            try {
+                // chamando a api
+                val response: Response<QiUnitsResponse> = apiService.getQiUnits()
+
+                // verificar se a response deu certo / se ela retornou 200 ou deu erro
+                if (response.isSuccessful){
+                    val qiUnitsResponse = response.body()?.qiUnits ?: emptyList()
+                    val qiUnits = qiUnitsResponse.map { unit -> unit.label }.toList()
+
+                    formState = formState.copy(
+                        qiUnits = qiUnits
+                    )
+
+                } else {
+                    val error = "Erro ao tentar buscar as unidades da QI."
+                    formState = formState.copy(loading = false, error = error)
+                }
+
+            } catch (e: Exception) { }
+        }
+    }
 
     // funcao que recebe uma funcao como parametro para ser chamada
     fun updateForm(update: (CreateItemFormUiState) -> CreateItemFormUiState){

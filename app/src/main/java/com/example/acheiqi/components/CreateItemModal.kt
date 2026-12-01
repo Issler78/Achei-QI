@@ -44,23 +44,7 @@ fun CreateItemModal(
 ){
     val context = LocalContext.current
     val formState = viewModel.formState
-
-    val locationOptions = listOf(
-        "Alvorada",
-        "Canoas",
-        "Caxias do Sul",
-        "Esteio",
-        "Gravataí",
-        "Guaíba",
-        "Novo Hamburgo",
-        "Porto Alegre - Alberto Bins",
-        "Porto Alegre - Assis Brasil",
-        "Porto Alegre - Juca Batista",
-        "Rio Grande",
-        "São Leopoldo",
-        "Viamão",
-    )
-    val scrollState = rememberScrollState()
+    val qiUnits = formState.qiUnits
 
 
 
@@ -99,7 +83,7 @@ fun CreateItemModal(
         content = {
             Column(
                 modifier = Modifier.padding(vertical = 15.dp, horizontal = 20.dp)
-                    .verticalScroll(state = scrollState)
+                    .verticalScroll(state = rememberScrollState())
             ) {
                 // formulario
 
@@ -151,7 +135,7 @@ fun CreateItemModal(
 
                 // input localizacao
                 CustomSelectInput(
-                    options = locationOptions,
+                    options = qiUnits,
                     textLabel = "UNIDADE QI *",
                     selectedText = formState.unit,
                     onSelectedOption = { newValue ->

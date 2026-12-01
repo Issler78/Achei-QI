@@ -5,6 +5,7 @@ import com.example.acheiqi.dtos.CreateItemRequestDTO
 import com.example.acheiqi.dtos.ItemsResponse
 import com.example.acheiqi.dtos.LoginRequestDTO
 import com.example.acheiqi.dtos.LoginResponse
+import com.example.acheiqi.dtos.QiUnitsResponse
 import com.example.acheiqi.dtos.RegisterRequestDTO
 import retrofit2.Response
 import retrofit2.http.Body
@@ -28,4 +29,7 @@ interface ApiService {
 
     @GET("metadata/categories")
     suspend fun getCategories(): Response<CategoriesResponse>
+
+    @GET("metadata/qi-units")
+    suspend fun getQiUnits(): Response<QiUnitsResponse>
 }
