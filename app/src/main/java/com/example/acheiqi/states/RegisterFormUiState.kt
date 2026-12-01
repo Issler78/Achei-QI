@@ -12,5 +12,9 @@ data class RegisterFormUiState(
     val password: String = "",
     val phone: String = "",
     val affiliation: String = "Escolha uma opção",
-    val unit: String = "Escolha sua unidade"
+    val unit: String = "Escolha sua unidade",
+
+    // variaveis para os inputs
+    val qiUnits: List<String> = emptyList(),
+    val qiAffiliations: List<String> = emptyList()
 )

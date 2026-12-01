@@ -53,24 +53,6 @@ fun RegisterPage(navController: NavController, viewModel: RegisterViewModel){
     val context = LocalContext.current
     val formState = viewModel.formState
 
-    // variaveis para os inputs
-    val affiliationOptions = listOf("Aluno QI", "Professor QI", "Funcionário QI")
-    val unitOptions = listOf(
-        "Alvorada",
-        "Canoas",
-        "Caxias do Sul",
-        "Esteio",
-        "Gravataí",
-        "Guaíba",
-        "Novo Hamburgo",
-        "Porto Alegre - Alberto Bins",
-        "Porto Alegre - Assis Brasil",
-        "Porto Alegre - Juca Batista",
-        "Rio Grande",
-        "São Leopoldo",
-        "Viamão",
-    )
-
 
 
     // mensagem de erro
@@ -247,7 +229,7 @@ fun RegisterPage(navController: NavController, viewModel: RegisterViewModel){
 
                     // input vinculo
                     CustomSelectInput(
-                        options = affiliationOptions,
+                        options = formState.qiAffiliations,
                         textLabel = "VÍNCULO COM A QI *",
                         selectedText = formState.affiliation,
                         onSelectedOption = { selected ->
@@ -259,7 +241,7 @@ fun RegisterPage(navController: NavController, viewModel: RegisterViewModel){
 
                     // input localizacao
                     CustomSelectInput(
-                        options = unitOptions,
+                        options = formState.qiUnits,
                         textLabel = "SUA UNIDADE QI *",
                         selectedText = formState.unit,
                         onSelectedOption = { selected ->
