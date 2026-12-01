@@ -79,8 +79,8 @@ class CreateItemViewModel(
             formState = formState.copy(error = null, loading = true)
             try {
                 val request = CreateItemRequestDTO(
-                    title = formState.title,
-                    description = formState.description,
+                    title = formState.title.trim(),
+                    description = formState.description?.trim(),
                     category = formState.category,
                     imageBase64 = imageBase64,
                     location = formState.location,
