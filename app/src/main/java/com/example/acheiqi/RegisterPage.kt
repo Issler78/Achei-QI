@@ -287,6 +287,7 @@ fun RegisterPage(navController: NavController, viewModel: RegisterViewModel){
             }
         }
 
+        Spacer(modifier = Modifier.weight(1f))
         Footer()
     }
 }

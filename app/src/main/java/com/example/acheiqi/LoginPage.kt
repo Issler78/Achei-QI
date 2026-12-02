@@ -226,6 +226,8 @@ fun LoginPage(navController: NavController, viewModel: LoginViewModel){
             }
         }
 
+        Spacer(modifier = Modifier.weight(1f))
+
         Footer()
     }
 }

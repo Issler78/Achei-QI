@@ -10,7 +10,7 @@ object RetrofitClient {
     // PARA A URL, SE ESTIVER UTILIZANDO EMULADOR, UTILIZAR O ENDEREÇO 10.0.2.2 + PORTA DA APLICACAO BACK END
     // SE ESTIVER UTILIZANDO CELULAR FISICO POR CABO OU WIFI, UTILIZAR O ENDEREÇO IP DA MÁQUINA NA REDE + PORTA DA APLICACAO BACK END
 
-    private const val URL = "http://10.0.2.2:8090/v1/"
+    private const val URL = "http://localhost:8090/v1/"
 
     // com o interceptor, se houver token, ele sera adicionado no header Authorization das requests
     private val tokenInterceptor = OkHttpClient.Builder()
