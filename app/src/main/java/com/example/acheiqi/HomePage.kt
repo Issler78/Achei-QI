@@ -109,7 +109,7 @@ fun HomePage(
             // card inicial
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5)),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5FF)),
                 elevation = CardDefaults.cardElevation(10.dp)
             ) {
                 Column(
